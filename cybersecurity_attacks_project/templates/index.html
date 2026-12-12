@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Attack Prediction</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="p-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">🔐 Cybersecurity Attack Prediction</h2>
+    <p class="text-center text-muted">Model Accuracy: <strong>{{ accuracy }}%</strong></p>
+    <hr>
+    <form action="/predict" method="POST" class="card p-4 shadow-sm">
+      <div class="row mb-3">
+        <div class="col">
+          <label>Duration</label>
+          <input type="number" step="any" name="duration" class="form-control" required>
+        </div>
+        <div class="col">
+          <label>Protocol Type (numeric)</label>
+          <input type="number" step="any" name="protocol_type" class="form-control" required>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col">
+          <label>Bytes Sent</label>
+          <input type="number" step="any" name="bytes_sent" class="form-control" required>
+        </div>
+        <div class="col">
+          <label>Bytes Received</label>
+          <input type="number" step="any" name="bytes_received" class="form-control" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label>Flag (numeric)</label>
+        <input type="number" step="any" name="flag" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Predict Attack Type</button>
+    </form>
+
+    <hr class="mt-5">
+    <h4>Model Performance</h4>
+    <pre>{{ report }}</pre>
+  </div>
+</body>
+</html>
